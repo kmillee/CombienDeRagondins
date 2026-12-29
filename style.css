@@ -34,6 +34,24 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "just_breathe";
+  src: url("./Font/just_breathe/JustBreathe.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "just_breathe";
+  src: url("./Font/just_breathe/JustBreatheBd.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+
 body {
   font-family: "Comfortaa", sans-serif;
   font-weight: 400;
@@ -185,6 +203,13 @@ main {
   background: rgb(255 253 247 / 94%);
 }
 
+.credits-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding-left: 1.3em;
+}
+
 .credits-character-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,6 +219,17 @@ main {
 
 .credits-character-grid .character-panel {
   min-width: 0;
+}
+
+.credits-character-grid .character-layout {
+  grid-template-columns: minmax(90px, 28%) minmax(0, 1fr);
+  align-items: center;
+}
+
+.credits-character-grid .character-panel img {
+  aspect-ratio: 1;
+  background: transparent;
+  object-fit: contain;
 }
 
 .credit-character-name {
@@ -290,8 +326,19 @@ main {
 
 h1 {
   line-height: 1.05;
-  font-family: "Caveat";
+  font-family: "just_breathe";
+  font-weight: 700;
+}
 
+h2 {
+  line-height: 1.05;
+  font-family: "just_breathe";
+  font-weight: 700;
+}
+h3 {
+  line-height: 1.05;
+  font-family: "just_breathe";
+  font-weight: 700;
 }
 
 .lede {
@@ -416,6 +463,104 @@ h1 {
   margin: 18px 0;
 }
 
+.first-monarch-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.first-monarch-picker legend {
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.first-monarch-picker .legend-crown {
+  display: block;
+  flex: 0 0 60px;
+  width: 88px;
+  height: 42px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.player-setup {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: rgb(255 253 247 / 94%);
+}
+
+.player-setup.is-first-monarch {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgb(35 56 160 / 12%);
+}
+
+.player-name-field {
+  display: grid;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.first-monarch-choice {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 116px;
+  padding: 8px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.first-monarch-choice input[type="radio"] {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 6px;
+  width: auto;
+  min-height: auto;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.first-monarch-choice .player-avatar {
+  display: block;
+  width: 100%;
+  height: 82px;
+  object-fit: contain;
+}
+
+.first-monarch-choice .monarch-crown-badge {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-setup.is-first-monarch .first-monarch-choice {
+  border-color: var(--accent);
+  background: rgb(35 56 160 / 6%);
+}
+
+.player-setup.is-first-monarch .monarch-crown-badge {
+  opacity: 1;
+}
+
 input {
   width: 100%;
   min-height: 42px;
@@ -527,6 +672,75 @@ button:focus-visible {
   gap: 14px;
   min-height: calc(100svh - 48px);
   padding-bottom: 72px;
+}
+
+.monarch-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: rgb(255 253 247 / 94%);
+}
+
+.monarch-picker legend {
+  padding: 0 6px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.monarch-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.monarch-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: #fff;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.monarch-option.is-monarch {
+  border-color: var(--accent);
+}
+
+.monarch-option > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.monarch-option-crown {
+  display: none;
+  flex: 0 0 40px;
+  width: 30px;
+  height: 20px;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.monarch-option.is-monarch .monarch-option-crown {
+  display: block;
+}
+
+.monarch-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: auto;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.reset-timers {
+  justify-self: start;
 }
 
 .game-topline {
@@ -670,7 +884,9 @@ button:focus-visible {
 
 .debate-timer {
   display: grid;
-  gap: 5px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
   min-width: 0;
   padding: 12px;
   border: 1px solid #aaa;
@@ -680,6 +896,19 @@ button:focus-visible {
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.debate-timer-avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.debate-timer-details {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
 }
 
 .debate-timer.active {
@@ -967,7 +1196,6 @@ button:focus-visible {
 
 
 
-  .name-grid,
   .monarch-grid {
     grid-template-columns: 1fr;
   }
@@ -1039,8 +1267,62 @@ button:focus-visible {
   }
 
   .setup {
-    min-height: calc(100svh - 150px);
-    padding: 18px;
+    min-height: 0;
+    padding: 12px 0 72px;
+    justify-content: flex-start;
+  }
+
+  .setup h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .setup > .turn-copy {
+    margin: 4px 0 8px;
+    font-size: 0.82rem;
+  }
+
+  .setup .name-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 6px 0;
+  }
+
+  .setup .player-setup {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .setup .player-name-field {
+    gap: 3px;
+    font-size: 0.82rem;
+  }
+
+  .setup .player-name-field input {
+    min-height: 32px;
+    padding: 6px;
+    font-size: 0.85rem;
+  }
+
+  .setup .first-monarch-choice {
+    min-height: 60px;
+    gap: 2px;
+    padding: 4px 2px 2px;
+    font-size: 0.72rem;
+  }
+
+  .setup .first-monarch-choice .player-avatar {
+    height: 42px;
+  }
+
+  .setup .first-monarch-choice input[type="radio"] {
+    top: 4px;
+    left: 4px;
+  }
+
+  .setup .first-monarch-choice .monarch-crown-badge {
+    width: 70px;
+    height: 70px;
   }
 
   .monarch-select {
@@ -1082,6 +1364,10 @@ button:focus-visible {
 
   .guess-form {
     grid-template-columns: 1fr;
+  }
+
+  .monarch-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .debate-timers {

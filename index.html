@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Combien de ragondins ?!</title>
-  <link rel="icon" type="image/x-icon" href="/images/castor_logo.png">
+  <link rel="icon" type="image/x-icon" href="/UI/castor_logo.png">
   <link rel="stylesheet" href="style.css" />
   <script src="main.js" defer></script>
 </head>
@@ -19,169 +19,154 @@
                   <div class="landing-art">
           <img src="./UI/ragondin_roi.png" alt="Le roi ragondin, couronné et armé de son sceptre" />
         </div>
-          <button class="button button-primary step-action" id="beginSetup" type="button">Lire les règles</button>
+        <p>Application complémentaire au jeu.</p>
+          <button class="button button-primary step-action" id="beginSetup" type="button">Saisir les noms</button>
         </div>
 
       </section>
 
-      <section class="intro-page hidden" id="introPanel" aria-labelledby="introTitle">
-        <h2 id="introTitle">Débat crucial !</h2>
-        <p class="lede"><strong>D'après vous, combien faut-il de ragondins pour battre Georges Clooney ?</strong> Et s'il a une armure en fer ? Et la mononucléose ?</p>
-        <p class="lede">Ce sont des questions très sérieuses, et vous allez devoir y répondre du mieux possible.</p>
-        <p class="lede">Sur les 4 joueurs, l'un joue le <strong>Monarque</strong>, et les 3 autres ses <strong>conseillers</strong>.</p>
-        <p class="lede">Chaque manche va annoncer une nouvelle intrusion sur votre territoire : le Monarque doit envoyer des soldats ! D'accord… mais combien ?</p>
-        <p class="lede">Pour choisir, ses conseillers l'aideront à <strong>estimer le nombre de ragondins optimal</strong> pour battre les intrus… quitte à mentir un peu.</p>
-
-
-</p>
-        <button class="button button-primary step-action" id="introContinue" type="button">C'est parti !</button>
-      </section>
-
-      <section class="credits-screen hidden" id="creditsPanel" aria-labelledby="creditsTitle">
-        <p class="eyebrow">MEMBRES ESTIMES DU ROYAUME RAGONDIN</p>
-        <h2 id="creditsTitle">Team Ragondins</h2>
-        <div class="credits-character-grid" id="creditsCharacters" aria-label="Personnages et modificateurs"></div>
-        <button class="button button-primary step-action" id="creditsBack" type="button">Retour au jeu</button>
-      </section>
-
-
-      <!-- Grille pour joueurs -->
-      <section class="panel setup hidden" id="setupPanel" aria-labelledby="setupTitle">
-        <div class="panel-heading">
-          <div>
-            <h2 id="setupTitle">Qui joue ?</h2>
-          </div>
-          <span class="player-count">4 JOUEURS</span>
-        </div>
-
-        <!-- Ecran de configuration des joueurs -->
-        <form id="setupPlayer">
-          <div class="name-grid">
-            <label><input name="player1"  maxlength="40" required placeholder="Joueur 1"/></label>
-            <label><input name="player2"  maxlength="40" required placeholder="Joueur 2"/></label>
-            <label><input name="player3"  maxlength="40" required placeholder="Joueur 3"/></label>
-            <label><input name="player4"  maxlength="40" required placeholder="Joueur 4"/></label>
-          </div>
-          <button class="button button-primary step-action" type="submit">Commencer</button>
+      <section class="setup hidden" id="setupPanel" aria-labelledby="setupTitle">
+        <h2 id="setupTitle">Qui siège à la cour du Royaume ?</h2>
+        <p class="turn-copy">La dernière personne à avoir vu un ragondin est désignée Monarque au premier tour.</p>
+        <form id="playerNamesForm">
+          <fieldset class="first-monarch-picker">
+            <legend><img class="legend-crown" src="./UI/couronne.png" alt="" /> <span>= Monarque de la première manche</span></legend>
+            <div class="name-grid">
+              <div class="player-setup is-first-monarch">
+                <label class="player-name-field">
+                  Joueur 1
+                  <input id="playerInput1" name="playerName" type="text" placeholder="Joueur 1" maxlength="32" required />
+                </label>
+                <label class="first-monarch-choice">
+                  <input name="firstMonarch" type="radio" value="0" required checked />
+                  <img class="player-avatar" src="./UI/ragondin_camille.png" alt="Avatar de Joueur 1" />
+                  <img class="monarch-crown-badge" src="./UI/couronne.png" alt="" />
+                </label>
+              </div>
+              <div class="player-setup">
+                <label class="player-name-field">
+                  Joueur 2
+                  <input id="playerInput2" name="playerName" type="text" placeholder="Joueur 2" maxlength="32" required />
+                </label>
+                <label class="first-monarch-choice">
+                  <input name="firstMonarch" type="radio" value="1" />
+                  <img class="player-avatar" src="./UI/ragondin_eau.png" alt="Avatar de Joueur 2" />
+                  <img class="monarch-crown-badge" src="./UI/couronne.png" alt="" />
+                </label>
+              </div>
+              <div class="player-setup">
+                <label class="player-name-field">
+                  Joueur 3
+                  <input id="playerInput3" name="playerName" type="text" placeholder="Joueur 3" maxlength="32" required />
+                </label>
+                <label class="first-monarch-choice">
+                  <input name="firstMonarch" type="radio" value="2" />
+                  <img class="player-avatar" src="./UI/ragondin_fred.png" alt="Avatar de Joueur 3" />
+                  <img class="monarch-crown-badge" src="./UI/couronne.png" alt="" />
+                </label>
+              </div>
+              <div class="player-setup">
+                <label class="player-name-field">
+                  Joueur 4
+                  <input id="playerInput4" name="playerName" type="text" placeholder="Joueur 4" maxlength="32" required />
+                </label>
+                <label class="first-monarch-choice">
+                  <input name="firstMonarch" type="radio" value="3" />
+                  <img class="player-avatar" src="./UI/ragondin_nolwenn.png" alt="Avatar de Joueur 4" />
+                  <img class="monarch-crown-badge" src="./UI/couronne.png" alt="" />
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          <button class="button button-primary step-action" type="submit">Continuer vers le débat</button>
         </form>
       </section>
 
+      <!-- Section de jeu -->
+      <section class="game hidden" id="gamePanel" aria-live="polite">
+
+        <section class="playerList hidden" id="playerList"></section>
+        <section class="result-panel hidden" id="resultPanel"></section>
+
+      </section>
+
+      <!-- Menu paramètres -->
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-controls="menuDialog">
+        <img class="menu-frame" src="./UI/carré_UI.png" alt="" />
+        <img class="menu-icon" src="./UI/ui_menu.png" alt="" />
+      </button>
+
+      <dialog class="menu-dialog" id="menuDialog" aria-labelledby="menuTitle">
+        <div class="menu-heading">
+          <h2 id="menuTitle">Menu</h2>
+          <button class="text-button" id="closeMenu" type="button">Fermer</button>
+        </div>
+        <div class="menu-options" id="menuOptions">
+          <button class="menu-option" id="openRulesFromMenu" type="button">Règles</button>
+          <div class="setting-controls">
+            <button class="setting-toggle" id="toggleSound" type="button" aria-pressed="false">
+              <img id="soundIcon" src="./UI/sound_on.png" alt="" />
+              <span id="soundLabel">Son activé</span>
+            </button>
+            <button class="setting-toggle" id="toggleVibration" type="button" aria-pressed="false">
+              <img id="vibrationIcon" src="./UI/vibration_off.png" alt="" />
+              <span id="vibrationLabel">Vibrations désactivées</span>
+            </button>
+          </div>
+
+          <button class="menu-option" id="openCredits" type="button">Crédits</button>
+          <button class="menu-option" id="restartGame" type="button">Recommencer la partie</button>
+        </div>
+      </dialog>
+
+      <!-- Règles -->
       <section class="rules-screen hidden" id="rulesPanel" aria-labelledby="rulesTitle">
         <div class="rules-copy">
           <h2 id="rulesTitle">Comment jouer ?</h2>
+          <h3>Déroulement d'une manche</h3>
           <ol class="rules-list">
             <li><strong>Un joueur est désigné Monarque.</strong> 
                <br>Son rôle est de décider combien de ragondins envoyer combattre l'intrus.</li>
+            <li><strong>Un intrus est tiré au sort.</strong> 
+               <br>Ses caractéristiques spéciales affectent (ou non) son habileté au combat.</li>
             <li><strong>Les conseillers jouent à tour de rôle.</strong> 
-               <br>Chaque conseiller a un objectif secret : c'est le nombre de ragondins qu'il faut persuader le Monarque d'envoyer. Le conseiller se voit demander de donner un modificateur aux ragondins envoyés. Il peut être aussi farfelu que possible, n'hésitez pas !</li>
-            <li><strong>Le Monarque fait un premier constat.</strong>  
-                <br>Une fois la composition du combat connue, le Monarque fait une première estimation <strong>qu'il garde secrète</strong> et explique son raisonnement aux conseillers.</li>
+               <br>Chaque conseiller a un objectif secret : c'est le nombre de ragondins qu'il faut persuader le Monarque d'envoyer. Le conseiller se voit demander de donner un modificateur aux ragondins envoyés. Il peut être aussi farfelu que possible, n'hésitez pas !
+            <br> <i>Exemple : si un conseiller est contraint d'attribuer un malus pour convaincre le Monarque d'envoyer un seul ragondin contre Iron Man, il pourrait limiter la casse en disant : «Les ragondins ont le poil rêche.»</i></li>
+               <li><strong>Le Monarque fait un premier constat.</strong>  
+                <br>Une fois les modificateurs transmis, le Monarque fait une première estimation en secret. Il ne révèle pas son nombre, mais donne son avis sur la situation pour aider les conseillers à deviner son choix.</li>
             <li><strong>L'heure des plaidoyers.</strong> 
-                <br>Les conseillers ont une minute chacun pour orienter et éventuellement changer l'opinion du Monarque. La mauvaise foi et la flatterie sont encouragées.</li>
+                <br>Chaque conseiller dispose d'une minute de parole pour tenter de faire changer d'avis le Monarque ou de le conforter dans son choix. La mauvaise foi et les coups bas sont les bienvenus !</li>
             <li><strong>Le Monarque rend sa décision finale.</strong>  
               <br>Après les conseils et le débat, il choisit le nombre final de ragondins à envoyer contre l'intrus.</li>
             <li><strong>Le plus proche l'emporte.</strong> 
                <br>Les conseillers dont l'objectif est le plus proche de l'estimation finale marquent des points. Le Monarque en gagne aussi si son estimation est juste.</li>
           </ol>
+
+          <h3>Décompte des points</h3>
+          <ol class="rules-list">
+            <li><strong>Proximité du verdict</strong> 
+               <br>Le conseiller le plus proche marque 2 points. En cas d'égalité, chacun marque 1 point. 
+               <br>Le Monarque marque 2 points si l'estimation finale atteint exactement un objectif secret, 1 point si l'écart est de 1. </li>
+            <li><strong>Manigance !</strong> 
+               <br>Si le débat change le résultat par rapport à la première estimation, il y a <strong>manigance</strong>, et le nouveau gagnant marque 1 point bonus.</li>
+            <li><strong>Révolte !</strong> 
+               <br>Si l'estimation finale du Monarque est à au moins 2 d'écart de tout objectif, la cour se <strong>révolte</strong> ! Tous les conseillers gagnent un point, le Monarque n'en gagne aucun.</li>
+          </ol>
         </div>
         <img class="rules-art" src="./UI/ragondin_eau.png" alt="Un ragondin nage dans l'étang" />
-        <button class="button button-primary step-action" id="rulesContinue" type="button">Choisir le premier monarque</button>
+        <button class="button button-primary step-action" id="rulesContinue" type="button">Retour à l’accueil</button>
       </section>
 
-      <section class="panel monarch-select hidden" id="monarchPanel" aria-labelledby="monarchTitle">
-        <p class="eyebrow">Elections</p>
-        <h2 id="monarchTitle">Qui a vu un ragondin pour la dernière fois ?</h2>
-        <p class="turn-copy">Cette personne sera le premier Monarque. Le rôle passera à la personne suivante à chaque manche.</p>
-        <div class="monarch-grid" id="monarchChoices" role="group" aria-label="Choisir le premier Monarque"></div>
+      <!-- Crédits -->
+      <section class="credits-screen hidden" id="creditsPanel" aria-labelledby="creditsTitle">
+        <h2 id="creditsTitle">Crédits</h2>
+        <p>Projet réalisé dans le cadre d’un workshop « Jeu de Communication » de trois jours au Mastère Spécialisé IDE, aux Gobelins et au CNAM.</p>
+        <div class="credits-character-grid" id="creditsCharacters"></div>
+        <button class="button button-primary step-action" id="creditsBack" type="button">Retour</button>
       </section>
-
-      <!-- Section de jeu -->
-      <section class="game hidden" id="gamePanel" aria-live="polite">
-        <section id="matchIntroPanel" class="intro hidden" aria-label="Présentation de la manche"></section>
-        <div class="game-topline" id="gameTopline">
-          <p class="round-label" id="roundLabel">Manche #1</p>
-          <div class="game-actions">
-            <button class="text-button" id="openScores" type="button">Scores</button>
-          </div>
-        </div>
-
-        <section class="score-panel hidden" id="scorePanel" aria-labelledby="scoreTitle">
-          <div class="score-heading"><h2 id="scoreTitle">Les scores</h2></div>
-          <div class="score-list" id="scoreList"></div>
-        </section>
-
-        <section class="characters" id="characterSection" aria-label="Personnages de la manche">
-          <article class="character-panel">
-            <div class="character-layout">
-              <img id="championImage" src="./images/pingu.jpg" alt="" />
-              <div class="character-details">
-                <h2 id="championName">Champion</h2>
-                <span id="championDescription" class="description">Petit manchot du Pôle Sud</span>
-                <h3>Modificateurs</h3>
-                <ul id="championMods"></ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="character-panel" id="ragondinCharacterPanel">
-            <div class="character-layout">
-              <img id="ragondinImage" src="./images/ragondin.jpg" alt="" />
-              <div class="character-details">
-                <h2 id="ragondinName">Les ragondins</h2>
-                <span id="ragondinDescription" class="description">Soldat Rongeur</span>
-                <h3>Modificateurs</h3>
-                <ul id="ragondinMods"></ul>
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <dialog class="turn-overlay" id="turnOverlay" aria-labelledby="turnOverlayTitle">
-          <h2 class="turn-title" id="turnOverlayTitle"></h2>
-          <button class="button step-action" id="readyForTurn" type="button">Prêt·e</button>
-        </dialog>
-        <section class="turn-panel" id="turnPanel"></section>
-        <section class="result-panel hidden" id="resultPanel"></section>
-
-        <dialog class="score-dialog" id="scoresDialog" aria-labelledby="scoresDialogTitle">
-          <div class="dialog-heading">
-            <h2 id="scoresDialogTitle">Les scores</h2>
-            <button class="text-button" id="closeScores" type="button">Fermer</button>
-          </div>
-          <div class="score-list" id="modalScoreList"></div>
-        </dialog>
-      </section>
+      
     </main>
 
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-controls="menuDialog">
-      <img class="menu-frame" src="./UI/carré_UI.png" alt="" />
-      <img class="menu-icon" src="./UI/ui_menu.png" alt="" />
-    </button>
-
-    <dialog class="menu-dialog" id="menuDialog" aria-labelledby="menuTitle">
-      <div class="menu-heading">
-        <h2 id="menuTitle">Menu</h2>
-        <button class="text-button" id="closeMenu" type="button">Fermer</button>
-      </div>
-      <div class="menu-options" id="menuOptions">
-        <button class="menu-option" id="openRulesFromMenu" type="button">Règles</button>
-        <div class="setting-controls">
-          <button class="setting-toggle" id="toggleSound" type="button" aria-pressed="false">
-            <img id="soundIcon" src="./UI/sound_on.png" alt="" />
-            <span id="soundLabel">Son activé</span>
-          </button>
-          <button class="setting-toggle" id="toggleVibration" type="button" aria-pressed="false">
-            <img id="vibrationIcon" src="./UI/vibration_off.png" alt="" />
-            <span id="vibrationLabel">Vibrations désactivées</span>
-          </button>
-         </div>
-
-        <button class="menu-option" id="openCredits" type="button">Crédits</button>
-        <button class="menu-option" id="restartGame" type="button">Recommencer la partie</button>
-      </div>
-
-
-    </dialog>
   </div>
 </body>
 </html>

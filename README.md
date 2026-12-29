@@ -6,6 +6,8 @@ Un jeu de bluff et de dissuasion où quatre joueurs essaient d'estimer le nombre
 
 Le jeu se joue sur une téléphone partagé par les quatre joueurs. Il est accessible à l'adresse suivante : [Combien de ragondins ?](https://kmillee.github.io/CombienDeRagondins/). 
 
+Avant la partie, saisissez les noms des quatre joueurs. Sur l'écran du débat, choisissez le Monarque parmi les boutons radio en haut de l'écran : il ne dispose pas de minuteur. Les trois conseillers ont chacun une minute de parole. Changer de Monarque arrête le minuteur en cours et remet les trois minuteurs à une minute ; le bouton « Réinitialiser les timers » fait de même sans changer de Monarque.
+
 ## Déroulement
 
 1. Le dernier joueur à avoir vu un ragondin est désigné Monarque.
@@ -30,7 +32,7 @@ Le jeu se joue sur une téléphone partagé par les quatre joueurs. Il est acces
 
 - Le conseiller le plus proche marque 2 points. En cas d'égalité, chacun marque 1 point.
 - Si le débat change le résultat par rapport à la première estimation, il y a **manigance**, et le nouveau gagnant marque 1 point bonus.
-- Le Monarque marque 2 points si l'estimation finale atteint exactement un objectif secret. Il marque 1 point si l'écart est inférieur au numéro de la manche.
+- Le Monarque marque 2 points si l'estimation finale atteint exactement un objectif secret. Il marque 1 point si l'écart est de 1. Si l'écart est supérieur ou égal à 2, le Monarque n'obtient aucun point.
 
 Le menu permet de consulter les règles et les crédits, de modifier les paramètres ou de recommencer la partie.
 
