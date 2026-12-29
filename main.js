@@ -84,6 +84,11 @@ document.getElementById("rulesContinue").addEventListener("click", () => {
 document.getElementById("toggleSound").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     localStorage.setItem("ragondins.sound", String(soundEnabled));
+    if (soundEnabled) {
+        updateDebateTimerSound();
+    } else {
+        stopDebateTimerSound();
+    }
     updateSettingsButtons();
 });
 
@@ -116,6 +121,7 @@ let players = [
     {name: "Joueur 4", avatar: "./UI/ragondin_nolwenn.png"}
 ];       
 let debateTimerInterval = null;
+let debateTimerSound = null;
 let firstMonarchIndex = 0;
 
 // gère participants au débat
@@ -135,6 +141,7 @@ function launchTimerScreen(){
 
     var container = document.getElementById("gamePanel");
     container.replaceChildren();
+    playSound("./SFX/trompette.ogg", 0.25);
 
     const monarchPicker = createElement("fieldset", "monarch-picker", "");
     monarchPicker.append(createElement("legend", "", "Choisir le monarque"));
@@ -213,6 +220,7 @@ function selectMonarch(index) {
     round.contributors = players.filter((_, playerIndex) => playerIndex !== index);
 
     renderDebateTimerButtons(document.querySelector(".debate-timers"));
+    playSound("./SFX/trompette.ogg", 0.25);
 }
 
 
@@ -272,12 +280,17 @@ function toggleDebateTimer(index) {
         round.activeDebateTimerIndex = index;
         debateTimerInterval = setInterval(() => {
             round.debateTimers[index] = Math.max(0, round.debateTimers[index] - 1);
+            // Timer fini ?
             if (round.debateTimers[index] === 0) {
                 clearDebateInterval();
                 round.activeDebateTimerIndex = null;
+                playSound("./SFX/dingdong.ogg", 0.25);
+            } else {
+                updateDebateTimerSound();
             }
             updateDebateTimerButtons();
         }, 1000);
+        updateDebateTimerSound();
     }
     updateDebateTimerButtons();
 }
@@ -288,6 +301,40 @@ function clearDebateInterval() {
         clearInterval(debateTimerInterval);
         debateTimerInterval = null;
     }
+    stopDebateTimerSound();
+}
+
+function updateDebateTimerSound() {
+    const activeIndex = round.activeDebateTimerIndex;
+    if (
+        !soundEnabled ||
+        debateTimerInterval === null ||
+        activeIndex === null ||
+        round.debateTimers[activeIndex] > 10
+    ) {
+        stopDebateTimerSound();
+        return;
+    }
+
+    if (debateTimerSound === null) {
+        debateTimerSound = new Audio("./SFX/timer.ogg");
+        debateTimerSound.loop = true;
+        debateTimerSound.volume = 0.15;
+    }
+    if (debateTimerSound.paused) {
+        debateTimerSound.play().catch(error => {
+            if (error.name !== "AbortError") {
+                console.error("Impossible de jouer le son ./SFX/timer.ogg.", error);
+            }
+        });
+    }
+}
+
+function stopDebateTimerSound() {
+    if (debateTimerSound === null) return;
+
+    debateTimerSound.pause();
+    debateTimerSound.currentTime = 0;
 }
 
 function updateDebateTimerButtons() {
@@ -397,10 +444,12 @@ function pickRandom(items) {
 
 
 function playSound(soundFile, volume = 0.5) {
-        if (soundEnabled) {
-        const trumpetSound = new Audio(soundFile);
-        trumpetSound.volume = volume;
-        trumpetSound.play().catch(() => {});
+    if (soundEnabled) {
+        const audio = new Audio(soundFile);
+        audio.volume = volume;
+        audio.play().catch(error => {
+            console.error(`Impossible de jouer le son ${soundFile}.`, error);
+        });
     }
 }
 
